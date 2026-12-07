@@ -17,10 +17,10 @@
     "gen:types": "bun run ../scripts/gen-openapi.ts && openapi-typescript ../openapi.json -o src/lib/api-types.ts"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "1.5.1",
-    "@tanstack/query-sync-storage-persister": "5.108.5",
-    "@tanstack/react-query": "5.108.5",
-    "@tanstack/react-query-persist-client": "5.108.5",
+    "@radix-ui/react-slot": "1.5.2",
+    "@tanstack/query-sync-storage-persister": "5.108.6",
+    "@tanstack/react-query": "5.108.6",
+    "@tanstack/react-query-persist-client": "5.108.6",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "blurhash": "2.0.5",
@@ -55,8 +55,8 @@
   },
   "overrides": {
     "fast-uri": "4.2.4",
-    "js-yaml": "4.3.2",
-    "brace-expansion": "5.1.2",
+    "js-yaml": "4.3.3",
+    "brace-expansion": "5.1.4",
     "nanoid": "6.0.2"
   }
 }
