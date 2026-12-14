@@ -21,8 +21,10 @@ runs:
     # oven-sh/setup-bun extracts Bun's release zip with the system `unzip`,
     # which the Playwright container image the e2e jobs run in doesn't ship
     # (and installing it would mean an `apt-get update` — the very step those
-    # jobs moved into the container to avoid). So where `unzip` is missing,
-    # fetch the same release zip and unpack it with Python's zipfile into
+    # jobs moved into the container to avoid). Nor does it ship python3 (gone
+    # since Playwright v1.66.0's image), so where `unzip` is missing, curl
+    # the tarball of Bun's per-platform npm package (`@oven/bun-linux-<arch>`,
+    # the same binary as the release zip) from the registry and untar it into
     # ~/.bun/bin; setup-bun then finds a binary of the requested version
     # there and uses it instead of downloading its own. A no-op on the
     # hosted runner, which has `unzip`.
@@ -39,11 +41,11 @@ runs:
           *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
         esac
         tmp="$(mktemp -d)"
-        curl -fsSL --retry 4 -o "$tmp/bun.zip" \
-          "https://github.com/oven-sh/bun/releases/download/bun-v${BUN_VERSION}/bun-linux-${arch}.zip"
-        python3 -m zipfile -e "$tmp/bun.zip" "$tmp"
+        curl -fsSL --retry 4 -o "$tmp/bun.tgz" \
+          "https://registry.npmjs.org/@oven/bun-linux-${arch}/-/bun-linux-${arch}-${BUN_VERSION}.tgz"
+        tar -xzf "$tmp/bun.tgz" -C "$tmp"
         mkdir -p "$HOME/.bun/bin"
-        install -m 755 "$tmp/bun-linux-${arch}/bun" "$HOME/.bun/bin/bun"
+        install -m 755 "$tmp/package/bin/bun" "$HOME/.bun/bin/bun"
         rm -rf "$tmp"
         "$HOME/.bun/bin/bun" --version
 
