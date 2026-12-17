@@ -296,7 +296,7 @@ pgbouncer:
   replicaCount: 1
   image:
     repository: edoburu/pgbouncer
-    tag: "v1.26.1-p0"
+    tag: "v1.26.2-p0"
   # Server connections per database/user pair, per pgbouncer replica.
   defaultPoolSize: 20
   # Client connections accepted — must cover every backend pod's pool
