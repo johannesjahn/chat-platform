@@ -4,7 +4,10 @@ import { authStub } from "../../test/authStub";
 
 // The fetch middleware reads and writes the session through ./auth, which
 // needs a browser — test/authStub.ts (a bunfig preload) stands in for it.
-mock.module("./online", () => ({ reportConnectivity: () => {} }));
+// Bun's mock.module is process-wide, so keep the module's other exports:
+// other test files (lazy.test.ts → whenOnline) import it too.
+const online = { ...(await import("./online")) };
+mock.module("./online", () => ({ ...online, reportConnectivity: () => {} }));
 
 // openapi-fetch captures `globalThis.fetch` when the client is created, so a
 // delegating stub has to be in place before api.ts is imported.
